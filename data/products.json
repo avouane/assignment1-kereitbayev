@@ -1,0 +1,56 @@
+[
+  {
+    "id": "9d0276ba-3cb5-41dd-8b8b-ac263ae3bd47",
+    "name": "Wireless Mouse",
+    "category": "Electronics",
+    "price": 19.99,
+    "inStock": true,
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "ee119124-a5a8-4dfd-b5a5-0005fe53c4db",
+    "name": "Mechanical Keyboard",
+    "category": "Electronics",
+    "price": 89.5,
+    "inStock": true,
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "6ae8f166-5fad-48fc-907d-53d9b5ac1167",
+    "name": "Notebook A5",
+    "category": "Stationery",
+    "price": 3.2,
+    "inStock": true,
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "419e148c-82f1-4283-a04d-cae036410316",
+    "name": "Water Bottle 1L",
+    "category": "Sports",
+    "price": 12,
+    "inStock": false,
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "72659264-6671-4eb6-98dc-6fb312642909",
+    "name": "Desk Lamp",
+    "category": "Home",
+    "price": 24.75,
+    "inStock": true,
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "5fd0701e-d38c-45b0-8609-5e56c1dbc283",
+    "name": "Yoga Mat",
+    "category": "Sports",
+    "price": 29.9,
+    "inStock": false,
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  }
+]
