@@ -1,13 +1,16 @@
 const FIELDS = {
   name: {
+    required: true,
     check: (v) => typeof v === 'string' && v.trim().length > 0,
     message: 'name must be a non-empty string',
   },
   category: {
+    required: true,
     check: (v) => typeof v === 'string' && v.trim().length > 0,
     message: 'category must be a non-empty string',
   },
   price: {
+    required: true,
     check: (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0,
     message: 'price must be a number greater than or equal to 0',
   },
@@ -17,7 +20,7 @@ const FIELDS = {
   },
 };
 
-// partial = false: POST/PUT (every field required)
+// partial = false: POST/PUT (required fields must be sent, optional ones are checked if sent)
 // partial = true: PATCH (only the fields that were sent are checked)
 function validateProduct(body, { partial = false } = {}) {
   const errors = [];
@@ -27,7 +30,7 @@ function validateProduct(body, { partial = false } = {}) {
     const sent = Object.hasOwn(body, field);
 
     if (!sent) {
-      if (!partial) {
+      if (rule.required && !partial) {
         errors.push(`${field} is required`);
       }
       continue;

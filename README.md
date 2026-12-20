@@ -21,60 +21,30 @@ Use another port with `PORT=4000 npm start`.
 
 ## Product fields
 
-| Field | Rule |
-|-------|------|
-| `name` | non-empty string |
-| `category` | non-empty string |
-| `price` | number, >= 0 |
-| `inStock` | boolean |
+| Field | Required | Rule |
+|-------|----------|------|
+| `name` | yes | non-empty string |
+| `category` | yes | non-empty string |
+| `price` | yes | number, >= 0 |
+| `inStock` | no | boolean (checked when it is sent) |
 
-The server sets `id` (`crypto.randomUUID()`), `createdAt` and `updatedAt`; values sent by the client for them are ignored.
+The server sets `id` (`crypto.randomUUID()`), `createdAt` and `updatedAt`; values sent by the client for them are ignored, and so are fields that are not listed above.
 
 ## Endpoints
 
-| Method | Path | Description | Success | Errors |
-|--------|------|-------------|---------|--------|
-| GET | `/` | API info | 200 | |
-| GET | `/api/products` | List, optional `?category=` filter | 200 | |
-| GET | `/api/products/:id` | Get one | 200 | 404 |
-| POST | `/api/products` | Create | 201 + `Location` | 400 |
-| PUT | `/api/products/:id` | Replace (all fields required) | 200 | 400, 404 |
-| PATCH | `/api/products/:id` | Partial update | 200 | 400, 404 |
-| DELETE | `/api/products/:id` | Delete | 204 | 404 |
+Replace `<id>` with a real product id. Errors: 404 for an unknown path, 405 with an `Allow` header for an unsupported method.
 
-Unknown paths return 404; a known path with an unsupported method returns 405 with an `Allow` header.
+| Method | Path | Description | Success | Errors | curl example |
+|--------|------|-------------|---------|--------|--------------|
+| GET | `/` | API info | 200 | | `curl http://localhost:3000/` |
+| GET | `/api/products` | List, optional `?category=` filter (case-insensitive) | 200 | | `curl "http://localhost:3000/api/products?category=electronics"` |
+| GET | `/api/products/:id` | Get one | 200 | 404 | `curl http://localhost:3000/api/products/<id>` |
+| POST | `/api/products` | Create | 201 + `Location` | 400 | `curl -i -X POST http://localhost:3000/api/products -H "Content-Type: application/json" -d '{"name":"USB Cable","category":"Electronics","price":4.5}'` |
+| PUT | `/api/products/:id` | Replace (all required fields) | 200 | 400, 404 | `curl -X PUT http://localhost:3000/api/products/<id> -H "Content-Type: application/json" -d '{"name":"USB-C Cable","category":"Electronics","price":6,"inStock":true}'` |
+| PATCH | `/api/products/:id` | Update only the fields sent | 200 | 400, 404 | `curl -X PATCH http://localhost:3000/api/products/<id> -H "Content-Type: application/json" -d '{"price":5.25}'` |
+| DELETE | `/api/products/:id` | Delete | 204 | 404 | `curl -i -X DELETE http://localhost:3000/api/products/<id>` |
 
-### curl examples
-
-```bash
-# Info
-curl http://localhost:3000/
-
-# List, and filter by category (case-insensitive)
-curl http://localhost:3000/api/products
-curl "http://localhost:3000/api/products?category=electronics"
-
-# Get one
-curl http://localhost:3000/api/products/<id>
-
-# Create
-curl -i -X POST http://localhost:3000/api/products \
-  -H "Content-Type: application/json" \
-  -d '{"name":"USB Cable","category":"Electronics","price":4.5,"inStock":true}'
-
-# Replace
-curl -X PUT http://localhost:3000/api/products/<id> \
-  -H "Content-Type: application/json" \
-  -d '{"name":"USB-C Cable","category":"Electronics","price":6,"inStock":true}'
-
-# Partial update
-curl -X PATCH http://localhost:3000/api/products/<id> \
-  -H "Content-Type: application/json" \
-  -d '{"price":5.25}'
-
-# Delete
-curl -i -X DELETE http://localhost:3000/api/products/<id>
-```
+On Windows PowerShell use `curl.exe` and the Postman collection instead of these one-liners.
 
 ## Response format
 
